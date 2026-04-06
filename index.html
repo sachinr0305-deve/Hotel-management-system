@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Manager | Simple & Clean</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .active-tab {
+            border-bottom: 3px solid #fbfbfc;
+           
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="bg-orange-500 shadow-sm border-b">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-white">HotelAdmin</h1>
+            <nav class="flex gap-6 text-white">
+                <button onclick="showTab('dashboard')" id="btn-dashboard"
+                    class="tab-btn font-medium py-2 active-tab">Dashboard</button>
+                <button onclick="showTab('rooms')" id="btn-rooms" class="tab-btn font-medium py-2">Rooms</button>
+                <button onclick="showTab('bookings')" id="btn-bookings"
+                    class="tab-btn font-medium py-2">Bookings</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- Dashboard Section -->
+        <div id="tab-dashboard" class="tab-content">
+            <h2 class="text-xl font-bold mb-6">Overview Today</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                    <p class="text-gray-500 text-sm">Available Rooms</p>
+                    <p class="text-3xl font-bold" id="stat-available">0</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                    <p class="text-gray-500 text-sm">Total Bookings</p>
+                    <p class="text-3xl font-bold" id="stat-bookings">0</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                    <p class="text-gray-500 text-sm">Revenue</p>
+                    <p class="text-3xl font-bold" id="stat-revenue">$0</p>
+                </div>
+            </div>
+
+            <div class="bg-orange-500 p-8 rounded-2xl text-white flex justify-between items-center">
+                <div>
+                    <h3 class="text-2xl font-bold">Manage your hotel efficiently</h3>
+                    <p class="opacity-90">Add new guests and manage room status in few clicks.</p>
+                </div>
+                <button onclick="openModal('bookingModal')"
+                    class="bg-white text-blue-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100">
+                    + New Booking
+                </button>
+            </div>
+        </div>
+
+        <!-- Rooms Section -->
+        <div id="tab-rooms" class="tab-content hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold">Room Management</h2>
+                <button onclick="openModal('roomModal')"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Add Room</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="rooms-list">
+                <!-- Rooms will appear here -->
+            </div>
+        </div>
+
+        <!-- Bookings Section -->
+        <div id="tab-bookings" class="tab-content hidden">
+            <h2 class="text-xl font-bold mb-6">All Bookings</h2>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b">
+                        <tr>
+                            <th class="px-6 py-4 text-sm font-semibold">Guest</th>
+                            <th class="px-6 py-4 text-sm font-semibold">Room</th>
+                            <th class="px-6 py-4 text-sm font-semibold">Dates</th>
+                            <th class="px-6 py-4 text-sm font-semibold">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-table">
+                        <!-- Bookings will appear here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal for New Booking -->
+    <div id="bookingModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full">
+            <h3 class="text-xl font-bold mb-4">Create Booking</h3>
+            <form id="bookingForm" class="space-y-4">
+                <input type="text" name="guestName" placeholder="Guest Name" required
+                    class="w-full border p-2 rounded-lg">
+                <select name="roomId" id="roomSelect" required class="w-full border p-2 rounded-lg">
+                    <!-- Options filled by JS -->
+                </select>
+                <div class="flex gap-4">
+                    <input type="date" name="checkIn" required class="w-full border p-2 rounded-lg">
+                    <input type="date" name="checkOut" required class="w-full border p-2 rounded-lg">
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="closeModal('bookingModal')"
+                        class="w-full py-2 bg-gray-100 rounded-lg">Cancel</button>
+                    <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-lg">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Add Room -->
+    <div id="roomModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-8 max-w-sm w-full">
+            <h3 class="text-xl font-bold mb-4">New Room</h3>
+            <form id="roomForm" class="space-y-4">
+                <input type="text" name="roomNumber" placeholder="Room Number (e.g. 101)" required
+                    class="w-full border p-2 rounded-lg">
+                <select name="type" class="w-full border p-2 rounded-lg">
+                    <option>Single</option>
+                    <option>Double</option>
+                    <option>Suite</option>
+                </select>
+                <input type="number" name="price" placeholder="Price per night" required
+                    class="w-full border p-2 rounded-lg">
+                <div class="flex gap-4 mt-6">
+                    <button type="button" onclick="closeModal('roomModal')"
+                        class="w-full py-2 bg-gray-100 rounded-lg">Cancel</button>
+                    <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-lg">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
